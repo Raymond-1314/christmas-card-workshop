@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | [anvaka/atree](https://github.com/anvaka/atree) | 双螺旋 3D 点阵树 | 「双螺旋」树款：红绿两条反向螺旋曲线缠绕成树，树体保留幽暗针叶轮廓 |
 | [moleculemmeng020425/christmas-tree](https://github.com/moleculemmeng020425/christmas-tree) | 45,000+ 发光粒子、Bloom 辉光、拍立得照片、AI 手势、飘雪、爆炸聚合 | 粒子数 8k / 18k / 45k 三档；UnrealBloom 辉光；最多 12 张照片以拍立得相框悬浮树身；MediaPipe 手势散开/聚合；散开星光 + 聚合圣诞树；点亮烟花金雨 |
-| [wdaaaa/aurora-noel](https://github.com/wdaaaa/aurora-noel) | 极光夜空、星尘飘雪、3D 金属相框、记忆相册、音乐频谱、倒计时、名字定制、分享链接 | 极光幕 Shader + 月星 + 远山松林 + 悬浮雪岛；4 套主题模板；IndexedDB 相册；4 首柔和合成曲 + 本地音乐 + 频谱律动；圣诞倒计时；收件人/祝福语/落款；链接即配置 |
+| [wdaaaa/aurora-noel](https://github.com/wdaaaa/aurora-noel) | 极光夜空、星尘飘雪、3D 金属相框、记忆相册、音乐频谱、倒计时、名字定制、分享链接 | 极光幕 Shader + 月星 + 远山松林 + 悬浮雪岛；4 套主题模板；IndexedDB 相册；3 首 CC0 圣诞英文歌 + 本地音乐 + 频谱律动；圣诞倒计时；收件人/祝福语/落款；链接即配置 |
 
 ### 3D 粒子树与场景
 - **45,000 粒子奢华档**：外层针叶 + 体积填充 + 亮色树梢 + 金色星屑 + 双层螺旋灯带，四层结构叠加。
@@ -30,7 +30,8 @@
 
 ### 互动与音乐
 - **轻点绽放烟花**：轻点画面任意位置，指尖处即时绽放一簇烟花；按住画面则是满天星光绽放。
-- **柔和合成音效**：铃儿响叮当 / 平安夜 / 雪橇铃铛 / 静音，全部用 WebAudio 振荡器 + 低通滤波合成，不刺耳、不依赖音频文件；也可上传本地音乐（仅本机/离线礼物）。
+- **圣诞英文歌**：平安夜 Silent Night / 天使高声唱 Angels We Have Heard On High / 圣善夜 O Holy Night / 静音，均为真实录音（Lo-Fi 编曲，内嵌在单个 HTML 中，循环播放）；也可上传本地音乐（仅本机/离线礼物）。
+  - 音乐来源：HoliznaCC0《A Lo-Fi Christmas Special》(2023)，Free Music Archive，授权 CC0 1.0 Universal（公共领域，可自由使用）。<https://freemusicarchive.org/music/holiznacc0/a-lo-fi-christmas-special>
 - **音乐律动**：AnalyserNode 提取低/中/高频能量，实时驱动树体呼吸、灯串亮度、辉光与极光强度，可关闭。
 - **手势控制**：MediaPipe HandLandmarker 识别手掌——张开手掌散开星光、握拳聚合圣诞树、**❤️ 比心绽放心形烟花、✊ 握拳上提拔起圣诞树、比 1~4 切换整套主题、手掌停 2 秒隐藏界面（快速挥手恢复）**。首次使用需联网加载模型并授权摄像头；页面禁止摄像头时会给出中文提示。
 - **点亮烟花**：金雨烟花 + 波浪点亮 + 闪光迸发。
@@ -64,7 +65,7 @@
 
 - **Three.js r170**：自定义 ShaderMaterial 粒子树/极光/雪花、InstancedMesh 彩球、Points 灯串、UnrealBloomPass 后期、Raycaster 点树挂饰。
 - **Vite + vite-plugin-singlefile**：把 Three.js 与全部模块、CSS 内联进单个 HTML（约 650 KB，gzip 约 175 KB）。
-- **WebAudio API**：合成音效、AnalyserNode 频谱。
+- **WebAudio API**：AudioContext + AnalyserNode 频谱驱动灯光。
 - **MediaPipe Tasks Vision**：HandLandmarker 手势识别（CDN 按需加载）。
 - **IndexedDB / localStorage**：照片相册与草稿；分享链接为纯前端状态编码，无后端。
 
